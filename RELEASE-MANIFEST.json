@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "name": "onesay-swift-sdk",
+  "version": "v0.1.0",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 117,
+      "sha256": "31ff3c430f7f69c44727fa1f5abed796bc89ae64331de72d35483c13bf28b365"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1978,
+      "sha256": "4e01789edb81542cc4026b8db26ed4bdd93e9460469821dab6c055efab47b949"
+    },
+    {
+      "path": "CHANGELOG.zh-CN.md",
+      "bytes": 1897,
+      "sha256": "7f55ccc1afd1ace0049e051c974a49cd78a6c9f42ec1656d81953f9bddcf91df"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 967,
+      "sha256": "39c049401dbb82b58a4a9b6e2299fefb18f909ad759e84dccd70bb602f45be4e"
+    },
+    {
+      "path": "CONTRIBUTING.zh-CN.md",
+      "bytes": 935,
+      "sha256": "83ebcee9031372bfd8b40780984efb14f1cfcd15325022f0133d40cb242485ff"
+    },
+    {
+      "path": "Examples/AgentStarterSwift/AgentStarterApp.swift",
+      "bytes": 18178,
+      "sha256": "35e7be317f24884b622e135d873edbcb70dba4048e6004cb5aa724bd085ba56d"
+    },
+    {
+      "path": "Examples/AgentStarterSwift/README.md",
+      "bytes": 2555,
+      "sha256": "691a405ada1e2f4054ac29d8b0373821b4ce018fc7adbdfebfdba320aa176945"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 10258,
+      "sha256": "f810da72f33d2a0e2359a1822df0ac4330405e9d465d260418fa60fa781961fa"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 257,
+      "sha256": "fcdc0aae8cdc79bc7f2f42e57fe8ffe045a937a99dac1245cb174725a7284e47"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 1669,
+      "sha256": "6ccff3f43c541102bce25e22c42fcbfc5fa0a5b3750e7c2e585de65e8fb45137"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8509,
+      "sha256": "2fecca72c189b9bf80a9a69ba6788a195043b2f0cf6dd4fbd53420f45d71d475"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "bytes": 8229,
+      "sha256": "da358c23e1489dba7ca6c6ec139e9bf9d49a5b6cb2ccba78c55d476c9a886059"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1783,
+      "sha256": "1b13f843cb5373cf5b65248918c473804b009e546f693b4caa204b54e1a18724"
+    },
+    {
+      "path": "SECURITY.zh-CN.md",
+      "bytes": 1620,
+      "sha256": "f5e2fdfdc3eebadc59eae0d8fd7dd4535ae203e5d2d36d1f3e868eb2c3ae867a"
+    },
+    {
+      "path": "Sources/OneSayControl/Generated/OneSayGeneratedModels.swift",
+      "bytes": 50229,
+      "sha256": "db0b7cb5695b16754e50445f51c1690969c6c5054264f57e765c24516caa5c0a"
+    },
+    {
+      "path": "Sources/OneSayControl/Generated/OneSayGeneratedSpec.swift",
+      "bytes": 102636,
+      "sha256": "6db4d26d7f04f4be5ad8176c534852bfcbb8187cfbafa2004d722898974e3f72"
+    },
+    {
+      "path": "Sources/OneSayControl/OneSayCanonicalJSON.swift",
+      "bytes": 11941,
+      "sha256": "8e278a26300f18b8d528f52a304851d03c360301f8f0658b421a9250bcd3f2f2"
+    },
+    {
+      "path": "Sources/OneSayControl/OneSayControlClient.swift",
+      "bytes": 42427,
+      "sha256": "79d36cac6348e3c9fc1f62fd2423d3cae763c4384eaab7a23ff55131e258aab7"
+    },
+    {
+      "path": "Sources/OneSayControl/OneSayError.swift",
+      "bytes": 8866,
+      "sha256": "fbf1a2b94f7ee3d1b29cb30f6fb9c2253604ed54f71684a2f789e253f30fc8a8"
+    },
+    {
+      "path": "Sources/OneSayControl/OneSayHTTPTransport.swift",
+      "bytes": 13191,
+      "sha256": "f4986bc7c2f17917389a6255621df3c46acaeb3df6d1f7629f88a86f06035753"
+    },
+    {
+      "path": "Sources/OneSayControl/OneSayHardwarePairing.swift",
+      "bytes": 9790,
+      "sha256": "e1408420e5d635f4075b62e5ac86c625397fb98a63fbbb24dfd4b568bb9d9d6e"
+    },
+    {
+      "path": "Sources/OneSayControl/OneSayIdempotency.swift",
+      "bytes": 2806,
+      "sha256": "89fe0b2b2230afb1553e4d89df64081d645b56032017b1c908bd2b4bdce6e5ab"
+    },
+    {
+      "path": "Sources/OneSayRTC/OneSayConsentObserver.swift",
+      "bytes": 3649,
+      "sha256": "244f54fdb8a62ed8bb41c13b53f39f011d0d6b7a5ae951cf8a7b95b5bd303fad"
+    },
+    {
+      "path": "Sources/OneSayRTC/OneSayE2EEKeyProvider.swift",
+      "bytes": 2796,
+      "sha256": "8f85984dc4de0fa22cdacf773e21d8aa1557b3f956cc681373e6ab107e2a66b8"
+    },
+    {
+      "path": "Sources/OneSayRTC/OneSayTokenSource.swift",
+      "bytes": 5626,
+      "sha256": "258aa9c9060b57f3e1967f8c5fc30a4ec7be9dfea209f5ce46ccc1783076fe5e"
+    },
+    {
+      "path": "Sources/OneSayRTCCore/OneSayConsentStateMachine.swift",
+      "bytes": 8375,
+      "sha256": "8c794cc4db818a1c1679c01886a07e50545658f418e829e0c962a357b995151a"
+    },
+    {
+      "path": "Sources/OneSayRTCCore/OneSayE2EEKeyPoller.swift",
+      "bytes": 17058,
+      "sha256": "55f512992a8229d3c71d65c33f3e89d7237c015ffe0eaa14f5bbe2dd83a84e29"
+    },
+    {
+      "path": "Sources/OneSayRTCCore/OneSayTokenSourceCore.swift",
+      "bytes": 41917,
+      "sha256": "58209520c9c40f665d13f069b6111afb10d4f5b322f3bb641ec841eaf745630c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 960,
+      "sha256": "b1d70ab5efd16b1365985d7fb4d3f3cbe1dbea52a748e9d69811698c2fea73da"
+    },
+    {
+      "path": "Tests/OneSayControlTests/OneSayControlTests.swift",
+      "bytes": 44982,
+      "sha256": "220221890706bb05be0692cb1af84b455b800f8f68b316603c8ef2ec6f4f700b"
+    },
+    {
+      "path": "Tests/OneSayRTCCoreTests/OneSayRTCCoreTests.swift",
+      "bytes": 52531,
+      "sha256": "53d5923c6173b1c2ef1959250f82f5c8bab5a403af53b12807f77b80c4db3b6e"
+    },
+    {
+      "path": "assets/banner-dark-1280.png",
+      "bytes": 395400,
+      "sha256": "50246ed6637c9ef99bc37c08c0327ce995610d4117fa74d39286f6338c8218c8"
+    },
+    {
+      "path": "assets/banner-dark-640.png",
+      "bytes": 208618,
+      "sha256": "858c0251afc195886e003dabcf057b43e3556313cf7e77f02978a85584add6b6"
+    },
+    {
+      "path": "assets/banner-light-1280.png",
+      "bytes": 235080,
+      "sha256": "fdbbac8650e841262f79e29d9e3bc2e17ca62f807d23f8aa347665a9a32cf169"
+    },
+    {
+      "path": "assets/banner-light-640.png",
+      "bytes": 124678,
+      "sha256": "314d869e0d2a4238426d94d548ec91c6575d5b9dd4feaedced3a2ae40dd2a45c"
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "bytes": 5797,
+      "sha256": "979796ab0917fadc316bb79315349ff48163261714ebe7692dfe87cbe680f93e"
+    },
+    {
+      "path": "docs/QUICKSTART.zh-CN.md",
+      "bytes": 5657,
+      "sha256": "cb7190e1cf31248095e550738746b87a18f94066a7facbb9b7aa1dab25b0d532"
+    }
+  ]
+}
