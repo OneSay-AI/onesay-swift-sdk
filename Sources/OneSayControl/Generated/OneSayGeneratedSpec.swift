@@ -1,13 +1,13 @@
-// Generated from OneSay canonical specs (SHA-256: b490e97693f43980d10ce8b0c3d2f4725f34b5d8b5a480b7131ee0d18791e64f). DO NOT EDIT.
+// Generated from OneSay canonical specs (SHA-256: 57138b3a1336bbc4923ae70efc426ac44cb43eb7efde3582257954776ff03efa). DO NOT EDIT.
 import Foundation
 
 public enum OneSaySpecMetadata: Sendable {
-    public static let specSha256: String = "b490e97693f43980d10ce8b0c3d2f4725f34b5d8b5a480b7131ee0d18791e64f"
-    public static let currentContractProtocol: Int = 6
+    public static let specSha256: String = "57138b3a1336bbc4923ae70efc426ac44cb43eb7efde3582257954776ff03efa"
+    public static let currentContractProtocol: Int = 8
     public static let sdkContractProtocol: Int = 5
-    public static let servedContractProtocols: [Int] = [5, 6]
+    public static let servedContractProtocols: [Int] = [5, 6, 7, 8]
     public static let operationCount: Int = 193
-    public static let errorCodeCount: Int = 99
+    public static let errorCodeCount: Int = 104
     public static let registryDigestHeader: String = "OneSay-Registry-Digest"
     public static let idempotencyKeyHeader: String = "Idempotency-Key"
     public static let delegationIDHeader: String = "OneSay-Delegation-Id"
@@ -52,8 +52,10 @@ public enum OneSayContractProtocol: Int, Codable, Sendable, CaseIterable, Equata
     case v4 = 4
     case v5 = 5
     case v6 = 6
+    case v7 = 7
+    case v8 = 8
 
-    public static let current: OneSayContractProtocol = .v6
+    public static let current: OneSayContractProtocol = .v8
     public static let sdkDefault: OneSayContractProtocol = .v5
 
     public var registryDigest: String {
@@ -64,6 +66,8 @@ public enum OneSayContractProtocol: Int, Codable, Sendable, CaseIterable, Equata
         case .v4: return "7b6208391d017afd946df1f141590365c6c8f66d178eefdda04bf5f0ea257f72"
         case .v5: return "b442540b23c2af9877d21bd0a993e9be041fc7970c6f92ea9703a0402a15fbd7"
         case .v6: return "a4c96fea09f5a2f0b9dd7587208f2d85a7c51db65a6b53a283a3960d8460c24b"
+        case .v7: return "24a36dbdc049996010ac0bfe5a209967d9f23dc7f7915a7f979363eb9f1fedd5"
+        case .v8: return "4f49b0e27f0fd7c3e158ea8b64a6b3225de862aed4745483342ffbc789b60227"
         }
     }
 
@@ -75,6 +79,8 @@ public enum OneSayContractProtocol: Int, Codable, Sendable, CaseIterable, Equata
         case .v4: return false
         case .v5: return true
         case .v6: return true
+        case .v7: return true
+        case .v8: return true
         }
     }
 }
@@ -85,6 +91,9 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
     case agentControlUnsupported = "agent_control_unsupported"
     case agentExecutionNotActive = "agent_execution_not_active"
     case agentOutputDisabled = "agent_output_disabled"
+    case agentProfileBindingRequiresRepublish = "agent_profile_binding_requires_republish"
+    case agentProfileInvalid = "agent_profile_invalid"
+    case agentProfileVersionStale = "agent_profile_version_stale"
     case agentVerbatimSpeechUnsupported = "agent_verbatim_speech_unsupported"
     case appSessionClosed = "app_session_closed"
     case appSessionExpired = "app_session_expired"
@@ -106,6 +115,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
     case capabilityNotEnabled = "capability_not_enabled"
     case capabilityRegistryMismatch = "capability_registry_mismatch"
     case capabilityRevisionConflict = "capability_revision_conflict"
+    case capacityBusy = "capacity_busy"
     case catalogDraftStale = "catalog_draft_stale"
     case clientAudioCaptureFailed = "client_audio_capture_failed"
     case clientBufferOverflow = "client_buffer_overflow"
@@ -179,6 +189,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
     case tokenExpired = "token_expired"
     case tokenInvalid = "token_invalid"
     case usagePipelineUnavailable = "usage_pipeline_unavailable"
+    case visitorBusy = "visitor_busy"
 
     /// Canonical HTTP status code (0 for client-local non-HTTP errors).
     public var httpStatus: Int {
@@ -188,6 +199,9 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .agentControlUnsupported: return 409
         case .agentExecutionNotActive: return 409
         case .agentOutputDisabled: return 409
+        case .agentProfileBindingRequiresRepublish: return 409
+        case .agentProfileInvalid: return 422
+        case .agentProfileVersionStale: return 409
         case .agentVerbatimSpeechUnsupported: return 409
         case .appSessionClosed: return 409
         case .appSessionExpired: return 410
@@ -209,6 +223,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .capabilityNotEnabled: return 403
         case .capabilityRegistryMismatch: return 409
         case .capabilityRevisionConflict: return 409
+        case .capacityBusy: return 429
         case .catalogDraftStale: return 409
         case .clientAudioCaptureFailed: return 0
         case .clientBufferOverflow: return 0
@@ -282,6 +297,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .tokenExpired: return 401
         case .tokenInvalid: return 401
         case .usagePipelineUnavailable: return 503
+        case .visitorBusy: return 429
         }
     }
 
@@ -292,6 +308,9 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .agentControlUnsupported: return false
         case .agentExecutionNotActive: return false
         case .agentOutputDisabled: return false
+        case .agentProfileBindingRequiresRepublish: return false
+        case .agentProfileInvalid: return false
+        case .agentProfileVersionStale: return false
         case .agentVerbatimSpeechUnsupported: return false
         case .appSessionClosed: return false
         case .appSessionExpired: return false
@@ -313,6 +332,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .capabilityNotEnabled: return false
         case .capabilityRegistryMismatch: return false
         case .capabilityRevisionConflict: return false
+        case .capacityBusy: return true
         case .catalogDraftStale: return false
         case .clientAudioCaptureFailed: return true
         case .clientBufferOverflow: return false
@@ -386,6 +406,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .tokenExpired: return false
         case .tokenInvalid: return false
         case .usagePipelineUnavailable: return true
+        case .visitorBusy: return false
         }
     }
 
@@ -396,6 +417,9 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .agentControlUnsupported: return "resource"
         case .agentExecutionNotActive: return "resource"
         case .agentOutputDisabled: return "resource"
+        case .agentProfileBindingRequiresRepublish: return "resource"
+        case .agentProfileInvalid: return "validation"
+        case .agentProfileVersionStale: return "resource"
         case .agentVerbatimSpeechUnsupported: return "resource"
         case .appSessionClosed: return "resource"
         case .appSessionExpired: return "resource"
@@ -417,6 +441,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .capabilityNotEnabled: return "resource"
         case .capabilityRegistryMismatch: return "protocol"
         case .capabilityRevisionConflict: return "resource"
+        case .capacityBusy: return "quota_rate"
         case .catalogDraftStale: return "resource"
         case .clientAudioCaptureFailed: return "client_esp32"
         case .clientBufferOverflow: return "client_esp32"
@@ -490,6 +515,7 @@ public enum OneSayErrorCode: String, Codable, Sendable, CaseIterable, Equatable,
         case .tokenExpired: return "authentication"
         case .tokenInvalid: return "authentication"
         case .usagePipelineUnavailable: return "quota_rate"
+        case .visitorBusy: return "quota_rate"
         }
     }
 }

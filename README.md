@@ -41,11 +41,11 @@ Add the package to your `Package.swift` dependencies directly from GitHub over H
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/OneSay-AI/onesay-swift-sdk.git", from: "0.1.0"),
+    .package(url: "https://github.com/OneSay-AI/onesay-swift-sdk.git", from: "0.2.0"),
 ]
 ```
 
-Or pin tag `v0.1.0` in Xcode (**File → Add Package Dependencies…**) using:
+Or pin tag `v0.2.0` in Xcode (**File → Add Package Dependencies…**) using:
 
 ```text
 https://github.com/OneSay-AI/onesay-swift-sdk.git

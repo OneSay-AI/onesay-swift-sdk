@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "onesay-swift-sdk",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "files": [
     {
       "path": ".gitattributes",
@@ -10,13 +10,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1978,
-      "sha256": "4e01789edb81542cc4026b8db26ed4bdd93e9460469821dab6c055efab47b949"
+      "bytes": 3019,
+      "sha256": "f3a315a5bd0515595a9125cd2a4a447309185d1e61a55aec97621aeb783754f2"
     },
     {
       "path": "CHANGELOG.zh-CN.md",
-      "bytes": 1897,
-      "sha256": "7f55ccc1afd1ace0049e051c974a49cd78a6c9f42ec1656d81953f9bddcf91df"
+      "bytes": 2912,
+      "sha256": "fd0ffcbc6af7affc52eee60e0f9e84f436c367a9df73fdb83a07120b7e38b822"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -56,12 +56,12 @@
     {
       "path": "README.md",
       "bytes": 8509,
-      "sha256": "2fecca72c189b9bf80a9a69ba6788a195043b2f0cf6dd4fbd53420f45d71d475"
+      "sha256": "886277515416f4ec3aab7d3dca2399d43b8b9319a2a391977315084cf588ab94"
     },
     {
       "path": "README.zh-CN.md",
       "bytes": 8229,
-      "sha256": "da358c23e1489dba7ca6c6ec139e9bf9d49a5b6cb2ccba78c55d476c9a886059"
+      "sha256": "2251a0d4b435423a039d163e2f9fadf1beea3bb4432a70b0d7d03c1c5485424e"
     },
     {
       "path": "SECURITY.md",
@@ -75,13 +75,13 @@
     },
     {
       "path": "Sources/OneSayControl/Generated/OneSayGeneratedModels.swift",
-      "bytes": 50229,
-      "sha256": "db0b7cb5695b16754e50445f51c1690969c6c5054264f57e765c24516caa5c0a"
+      "bytes": 51322,
+      "sha256": "f31e95091df6f5aad3845c094539508400bd0efd1cd8cced29c4c2e832054581"
     },
     {
       "path": "Sources/OneSayControl/Generated/OneSayGeneratedSpec.swift",
-      "bytes": 102636,
-      "sha256": "6db4d26d7f04f4be5ad8176c534852bfcbb8187cfbafa2004d722898974e3f72"
+      "bytes": 103970,
+      "sha256": "62b17b80b114fa90816e95e01b35cb858882b43997b293ad7afa8c984469d631"
     },
     {
       "path": "Sources/OneSayControl/OneSayCanonicalJSON.swift",
@@ -90,8 +90,8 @@
     },
     {
       "path": "Sources/OneSayControl/OneSayControlClient.swift",
-      "bytes": 42427,
-      "sha256": "79d36cac6348e3c9fc1f62fd2423d3cae763c4384eaab7a23ff55131e258aab7"
+      "bytes": 42454,
+      "sha256": "7596a00a1e3d713713c433372fefcf395bf35b7adcf0e7bafcca2dea0aebbfe7"
     },
     {
       "path": "Sources/OneSayControl/OneSayError.swift",
@@ -135,13 +135,13 @@
     },
     {
       "path": "Sources/OneSayRTCCore/OneSayE2EEKeyPoller.swift",
-      "bytes": 17058,
-      "sha256": "55f512992a8229d3c71d65c33f3e89d7237c015ffe0eaa14f5bbe2dd83a84e29"
+      "bytes": 17070,
+      "sha256": "995665e65bf267809ab005b4551961cece536ed82d2fd32a0d9700502d4fbb67"
     },
     {
       "path": "Sources/OneSayRTCCore/OneSayTokenSourceCore.swift",
-      "bytes": 41917,
-      "sha256": "58209520c9c40f665d13f069b6111afb10d4f5b322f3bb641ec841eaf745630c"
+      "bytes": 42147,
+      "sha256": "bf23d335144264b7a4fe9eb58c960fecb8ad766cd2636ae29783100771cc108b"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -150,13 +150,13 @@
     },
     {
       "path": "Tests/OneSayControlTests/OneSayControlTests.swift",
-      "bytes": 44982,
-      "sha256": "220221890706bb05be0692cb1af84b455b800f8f68b316603c8ef2ec6f4f700b"
+      "bytes": 45976,
+      "sha256": "7245e62573a8abd43658582d62a9d8392b698a4fdd97ab537771994df621a649"
     },
     {
       "path": "Tests/OneSayRTCCoreTests/OneSayRTCCoreTests.swift",
-      "bytes": 52531,
-      "sha256": "53d5923c6173b1c2ef1959250f82f5c8bab5a403af53b12807f77b80c4db3b6e"
+      "bytes": 52569,
+      "sha256": "fdf8187baf5643c0c116f36ba804a7935b83a807c33db47cd63ba6ac6fd16abe"
     },
     {
       "path": "assets/banner-dark-1280.png",
@@ -181,12 +181,12 @@
     {
       "path": "docs/QUICKSTART.md",
       "bytes": 5797,
-      "sha256": "979796ab0917fadc316bb79315349ff48163261714ebe7692dfe87cbe680f93e"
+      "sha256": "521cd29b083dc9ae57c377080b7c6bc6a9f88d93513ededb29fccbb6fe52de1f"
     },
     {
       "path": "docs/QUICKSTART.zh-CN.md",
       "bytes": 5657,
-      "sha256": "cb7190e1cf31248095e550738746b87a18f94066a7facbb9b7aa1dab25b0d532"
+      "sha256": "e45af507cecc9546f197c2a33ad01dd97d7c3e805557f6b63d06b1a0707e77ee"
     }
   ]
 }

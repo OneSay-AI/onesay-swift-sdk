@@ -14,7 +14,7 @@
 
 ## 1. 引入Swift包
 
-通过SwiftPM或Xcode添加`https://github.com/OneSay-AI/onesay-swift-sdk.git`（`from: "0.1.0"`），并将`OneSayControl`、`OneSayRTCCore`与`OneSayRTC`链接到应用目标。
+通过SwiftPM或Xcode添加`https://github.com/OneSay-AI/onesay-swift-sdk.git`（`from: "0.2.0"`），并将`OneSayControl`、`OneSayRTCCore`与`OneSayRTC`链接到应用目标。
 
 如需使用`BarAudioVisualizer`等SwiftUI可视化组件，请同时添加[`livekit/components-swift`](https://github.com/livekit/components-swift)并链接`LiveKitComponents`。
 

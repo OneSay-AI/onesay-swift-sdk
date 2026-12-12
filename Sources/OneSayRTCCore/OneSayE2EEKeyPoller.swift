@@ -196,13 +196,13 @@ public actor OneSayE2EEKeyPoller {
         // Validate every receiver and sender entry up front before mutating the keyring.
         var validatedReceivers: [ValidatedEntry] = []
         for receiver in resource.receivers {
-            let entries = try validateEntries(receiver.keys, identity: receiver.publisherIdentity)
+            let entries = try validateEntries(receiver.keys ?? [], identity: receiver.publisherIdentity)
             validatedReceivers.append(contentsOf: entries)
         }
 
         var validatedSender: [ValidatedEntry] = []
         if let sender = resource.sender {
-            validatedSender = try validateEntries(sender.keys, identity: sender.publisherIdentity)
+            validatedSender = try validateEntries(sender.keys ?? [], identity: sender.publisherIdentity)
                 .sorted { $0.epoch < $1.epoch }
         }
 

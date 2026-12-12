@@ -129,6 +129,7 @@ public final class OneSayControlClient: Sendable {
         "getPayOrder",
         "getProjectDeviceConfiguration",
         "getPublishedCatalog",
+        "getRTCMediaKeys",
         "getVoiceWidget",
         "getVoiceWidgetPublicConfig",
         "getWebhookEndpoint",

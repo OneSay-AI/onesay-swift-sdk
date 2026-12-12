@@ -14,7 +14,7 @@ Connect an iOS, macOS, visionOS, or tvOS app to a OneSay AI Agent voice call usi
 
 ## 1. Add the Swift package
 
-Add `https://github.com/OneSay-AI/onesay-swift-sdk.git` (`from: "0.1.0"`) in SwiftPM or Xcode and link `OneSayControl`, `OneSayRTCCore`, and `OneSayRTC`.
+Add `https://github.com/OneSay-AI/onesay-swift-sdk.git` (`from: "0.2.0"`) in SwiftPM or Xcode and link `OneSayControl`, `OneSayRTCCore`, and `OneSayRTC`.
 
 If you use SwiftUI visualizers such as `BarAudioVisualizer`, also add [`livekit/components-swift`](https://github.com/livekit/components-swift) and link `LiveKitComponents`.
 

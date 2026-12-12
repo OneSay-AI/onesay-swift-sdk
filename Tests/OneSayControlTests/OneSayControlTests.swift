@@ -521,7 +521,7 @@ final class OneSayControlTests: XCTestCase {
         )
         let started = try await deviceClient.startDeviceAgentCall(
             deviceId: "dev_00000000000000000000000000",
-            request: DeviceAgentCallStartRequest(agentProfile: "voice.realtime.v1"),
+            request: DeviceAgentCallStartRequest(agentProfile: "call"),
             idempotencyKey: "device000001"
         )
         XCTAssertEqual(started.requestId, "req_device_01")
@@ -620,7 +620,7 @@ final class OneSayControlTests: XCTestCase {
     // MARK: - Protocol Declaration Header Rules (P0-1)
 
     func testProtocolDeclarationHeaderAdmissionRulesAndUnservedRejection() async throws {
-        // Every unserved contract protocol (including v7 in monorepo) must fail fast at client init.
+        // Every unserved contract protocol (including the provisional one in the monorepo) must fail fast at client init.
         for proto in OneSayContractProtocol.allCases where !proto.isServed {
             XCTAssertThrowsError(try OneSayControlClient(contractProtocol: proto)) { error in
                 let err = error as? OneSayError
@@ -648,17 +648,15 @@ final class OneSayControlTests: XCTestCase {
             pathParams: ["connection_id": "conn_00000000000000000000000000"],
             bodyData: Data("{}".utf8)
         )
-        _ = try await clientV6.executeRaw(
-            operation: .getRTCMediaKeys,
-            pathParams: ["connection_id": "conn_00000000000000000000000000"]
-        )
         _ = try await clientV6.executeRaw(operation: .getCurrentUser)
         _ = try await clientV6.executeRaw(
             operation: .listDevices,
             pathParams: ["environment_id": "penv_00000000000000000000000000"]
         )
 
-        // Unserved Protocol 7 pairing ops MUST NEVER auto-attach OneSay-Registry-Digest (neither v7 nor v6).
+        // Protocol 7 pairing ops: while protocol 7 is unserved they MUST NEVER auto-attach OneSay-Registry-Digest; once it is
+        // served they carry the client's declared digest (v6 here), as every served operation that admits the declaration does.
+        let pairingStart = transport.requests.count
         _ = try await clientV6.executeRaw(
             operation: .lookupDevicePairingSession,
             query: ["user_code": "AB0119"]
@@ -669,13 +667,34 @@ final class OneSayControlTests: XCTestCase {
         )
         _ = try await clientV6.executeRaw(operation: .listMyDevices)
 
-        XCTAssertEqual(transport.requests.count, 8)
-        for req in transport.requests {
-            XCTAssertNil(
-                req.headers[OneSaySpecMetadata.registryDigestHeader],
-                "Operation \(req.url.path) must not auto-attach OneSay-Registry-Digest"
-            )
+        XCTAssertEqual(transport.requests.count, 7)
+        let expectedPairingDigest: String? = OneSayContractProtocol(rawValue: 7)?.isServed == true
+            ? OneSayContractProtocol.v6.registryDigest
+            : nil
+        for (index, req) in transport.requests.enumerated() {
+            if index >= pairingStart {
+                XCTAssertEqual(
+                    req.headers[OneSaySpecMetadata.registryDigestHeader],
+                    expectedPairingDigest,
+                    "Pairing operation \(req.url.path) digest"
+                )
+            } else {
+                XCTAssertNil(
+                    req.headers[OneSaySpecMetadata.registryDigestHeader],
+                    "Operation \(req.url.path) must not auto-attach OneSay-Registry-Digest"
+                )
+            }
         }
+
+        // getRTCMediaKeys admits OneSay-Registry-Digest (Protocol 7 generation view declaration).
+        _ = try await clientV6.executeRaw(
+            operation: .getRTCMediaKeys,
+            pathParams: ["connection_id": "conn_00000000000000000000000000"]
+        )
+        XCTAssertEqual(
+            transport.requests.last?.headers[OneSaySpecMetadata.registryDigestHeader],
+            OneSayContractProtocol.v6.registryDigest
+        )
 
         // Explicit registryDigest override on a non-declaration op must fail fast.
         do {
@@ -966,7 +985,7 @@ final class OneSayControlTests: XCTestCase {
         }
     }
 
-    // MARK: - All 241 Generated Operation Descriptors
+    // MARK: - All 258 Generated Operation Descriptors
 
     func testGeneratedOperationRegistryCompleteness() {
         XCTAssertEqual(OneSayOperationId.allCases.count, OneSaySpecMetadata.operationCount)
@@ -975,7 +994,7 @@ final class OneSayControlTests: XCTestCase {
 
         let locations = locateConformanceFixtures()
         if locations.isMonorepo {
-            XCTAssertEqual(OneSayOperationId.allCases.count, 241, "Expected all 241 generated OpenAPI operations")
+            XCTAssertEqual(OneSayOperationId.allCases.count, 258, "Expected all 258 generated OpenAPI operations")
         }
 
         // Spot-check critical generated descriptors.

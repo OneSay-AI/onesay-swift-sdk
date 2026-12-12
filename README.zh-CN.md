@@ -41,11 +41,11 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/OneSay-AI/onesay-swift-sdk.git", from: "0.1.0"),
+    .package(url: "https://github.com/OneSay-AI/onesay-swift-sdk.git", from: "0.2.0"),
 ]
 ```
 
-或在Xcode中通过 **File → Add Package Dependencies…** 填入以下地址并选择标签`v0.1.0`：
+或在Xcode中通过 **File → Add Package Dependencies…** 填入以下地址并选择标签`v0.2.0`：
 
 ```text
 https://github.com/OneSay-AI/onesay-swift-sdk.git

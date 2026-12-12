@@ -437,7 +437,7 @@ final class OneSayRTCCoreTests: XCTestCase {
             XCTAssertNil(req.headers[OneSaySpecMetadata.registryDigestHeader])
             XCTAssertEqual(req.headers["Authorization"], "Bearer device-short-lived-access-token")
             let bodyText = String(decoding: try XCTUnwrap(req.body), as: UTF8.self)
-            XCTAssertTrue(bodyText.contains("\"voice.realtime.v1\""))
+            XCTAssertTrue(bodyText.contains("\"call\""), "the Device mode's default agent profile is call")
         }
         XCTAssertEqual(transport.requests[0].headers["Idempotency-Key"], "device000002")
         XCTAssertNotEqual(transport.requests[1].headers["Idempotency-Key"], "device000002")

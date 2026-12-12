@@ -1,4 +1,4 @@
-// Generated from OneSay canonical specs (SHA-256: b490e97693f43980d10ce8b0c3d2f4725f34b5d8b5a480b7131ee0d18791e64f). DO NOT EDIT.
+// Generated from OneSay canonical specs (SHA-256: 57138b3a1336bbc4923ae70efc426ac44cb43eb7efde3582257954776ff03efa). DO NOT EDIT.
 import Foundation
 
 public enum OneSayJSONValue: Codable, Sendable, Equatable, Hashable {
@@ -772,45 +772,76 @@ public struct RTCMediaKeyEntry: Codable, Sendable, Equatable {
     }
 }
 
+/// Source schema: RTCMediaKeyGeneration
+public struct RTCMediaKeyGeneration: Codable, Sendable, Equatable {
+    public let keyGeneration: Int64
+    public let keyIndex: Int
+    public let key: String
+
+    public init(
+        keyGeneration: Int64,
+        keyIndex: Int,
+        key: String
+    ) {
+        self.keyGeneration = keyGeneration
+        self.keyIndex = keyIndex
+        self.key = key
+    }
+
+    public enum CodingKeys: String, CodingKey, Sendable {
+        case keyGeneration = "key_generation"
+        case keyIndex = "key_index"
+        case key
+    }
+}
+
 /// Source schema: RTCMediaKeySender
 public struct RTCMediaKeySender: Codable, Sendable, Equatable {
     public let publisherIdentity: String
-    public let keys: [RTCMediaKeyEntry]
+    public let keys: [RTCMediaKeyEntry]?
+    public let currentKey: RTCMediaKeyGeneration?
 
     public init(
         publisherIdentity: String,
-        keys: [RTCMediaKeyEntry]
+        keys: [RTCMediaKeyEntry]? = nil,
+        currentKey: RTCMediaKeyGeneration? = nil
     ) {
         self.publisherIdentity = publisherIdentity
         self.keys = keys
+        self.currentKey = currentKey
     }
 
     public enum CodingKeys: String, CodingKey, Sendable {
         case publisherIdentity = "publisher_identity"
         case keys
+        case currentKey = "current_key"
     }
 }
 
 /// Source schema: RTCMediaKeyReceiver
 public struct RTCMediaKeyReceiver: Codable, Sendable, Equatable {
-    public let publicationId: String
+    public let publicationId: String?
     public let publisherIdentity: String
-    public let keys: [RTCMediaKeyEntry]
+    public let keys: [RTCMediaKeyEntry]?
+    public let currentKey: RTCMediaKeyGeneration?
 
     public init(
-        publicationId: String,
+        publicationId: String? = nil,
         publisherIdentity: String,
-        keys: [RTCMediaKeyEntry]
+        keys: [RTCMediaKeyEntry]? = nil,
+        currentKey: RTCMediaKeyGeneration? = nil
     ) {
         self.publicationId = publicationId
         self.publisherIdentity = publisherIdentity
         self.keys = keys
+        self.currentKey = currentKey
     }
 
     public enum CodingKeys: String, CodingKey, Sendable {
         case publicationId = "publication_id"
         case publisherIdentity = "publisher_identity"
         case keys
+        case currentKey = "current_key"
     }
 }
 
@@ -819,9 +850,10 @@ public struct RTCMediaKeysResource: Codable, Sendable, Equatable {
     public let connectionId: String
     public let connectionGeneration: Int64
     public let mediaEncryption: String
+    public let keyModel: String?
     public let rootVersion: String
     public let issuedAt: String
-    public let expiresAt: String
+    public let expiresAt: String?
     public let sender: RTCMediaKeySender?
     public let receivers: [RTCMediaKeyReceiver]
 
@@ -829,15 +861,17 @@ public struct RTCMediaKeysResource: Codable, Sendable, Equatable {
         connectionId: String,
         connectionGeneration: Int64,
         mediaEncryption: String,
+        keyModel: String? = nil,
         rootVersion: String,
         issuedAt: String,
-        expiresAt: String,
+        expiresAt: String? = nil,
         sender: RTCMediaKeySender? = nil,
         receivers: [RTCMediaKeyReceiver]
     ) {
         self.connectionId = connectionId
         self.connectionGeneration = connectionGeneration
         self.mediaEncryption = mediaEncryption
+        self.keyModel = keyModel
         self.rootVersion = rootVersion
         self.issuedAt = issuedAt
         self.expiresAt = expiresAt
@@ -849,6 +883,7 @@ public struct RTCMediaKeysResource: Codable, Sendable, Equatable {
         case connectionId = "connection_id"
         case connectionGeneration = "connection_generation"
         case mediaEncryption = "media_encryption"
+        case keyModel = "key_model"
         case rootVersion = "root_version"
         case issuedAt = "issued_at"
         case expiresAt = "expires_at"

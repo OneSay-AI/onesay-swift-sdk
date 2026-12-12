@@ -87,7 +87,7 @@ public enum OneSayTokenSourceMode: Sendable {
     case device(
         environment: OneSayEnvironment = .production,
         deviceId: String,
-        agentProfile: String = "voice.realtime.v1",
+        agentProfile: String = OneSayTokenSourceCore.defaultDeviceAgentProfile,
         sourceId: String? = nil,
         deviceAccessTokenProvider: OneSayTokenProvider,
         idempotencyKey: String? = nil
@@ -104,7 +104,9 @@ public enum OneSayTokenSourceMode: Sendable {
 public actor OneSayTokenSourceCore {
     public static let maxRoomPreparationAttempts: Int = 20
     public static let maxRoomPreparationRetryDelayMs: Int = 5_000
-    public static let defaultDeviceAgentProfile: String = "voice.realtime.v1"
+    /// The default agent profile for Mode C device-initiated calls: `call`, the Environment's realtime Agent, the one
+    /// profile OneSay offers. The service refuses any other profile with `resource_not_found`.
+    public static let defaultDeviceAgentProfile: String = "call"
     private static let guestSecretLength: Int = 43
 
     private enum StoredMode: Sendable {
