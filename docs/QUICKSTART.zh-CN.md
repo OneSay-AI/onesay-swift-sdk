@@ -6,7 +6,7 @@
 
 ## 准备工作
 
-- 支持Swift 6的Xcode及Apple应用目标（`iOS 15+`、`macOS 13+`、`visionOS 1+`或`tvOS 15+`）。
+- Xcode 26或更高版本（Swift 6.2或更高版本）及Apple应用目标（`iOS 15+`、`macOS 13+`、`visionOS 26+`或`tvOS 17+`）。
 - 在`Info.plist`中配置麦克风权限说明（`NSMicrophoneUsageDescription`）。
 - OneSay账号和项目。默认连接`OneSayEnvironment.production`（`https://api.onesay.com`）；连接其他地域节点时传入`.custom(url)`。
 - 访客AI Agent通话：由自有后端或通话链接签发的43位`join_secret`。
@@ -14,7 +14,7 @@
 
 ## 1. 引入Swift包
 
-通过SwiftPM或Xcode添加`https://github.com/OneSay-AI/onesay-swift-sdk.git`（`from: "0.2.0"`），并将`OneSayControl`、`OneSayRTCCore`与`OneSayRTC`链接到应用目标。
+通过SwiftPM或Xcode添加`https://github.com/OneSay-AI/onesay-swift-sdk.git`（`from: "0.2.1"`），并将`OneSayControl`、`OneSayRTCCore`与`OneSayRTC`链接到应用目标。
 
 如需使用`BarAudioVisualizer`等SwiftUI可视化组件，请同时添加[`livekit/components-swift`](https://github.com/livekit/components-swift)并链接`LiveKitComponents`。
 
@@ -55,10 +55,28 @@ let observer = OneSayConsentObserver(
 )
 observer.attach(to: session.room)
 
-// 使用当前访客TokenSource内存中的席位凭据授予或撤回内容同意：
-_ = try await tokenSource.grantVisitorContentConsent(noticeVersion: "v1")
-_ = try await tokenSource.withdrawVisitorContentConsent()
+// 由访客自己按下，按一次只发一次请求；失败时告诉访客，代码不重发。
+Button("Allow") {
+    Task {
+        do {
+            _ = try await tokenSource.grantVisitorContentConsent(noticeVersion: "v1")
+        } catch {
+            showMessage("We couldn't confirm your choice. Please press again.")
+        }
+    }
+}
+Button("Withdraw") {
+    Task {
+        do {
+            _ = try await tokenSource.withdrawVisitorContentConsent()
+        } catch {
+            showMessage("We couldn't confirm the withdrawal. Please press again.")
+        }
+    }
+}
 ```
+
+**只有访客自己按下，才能给出或撤回用户同意。** 授予和撤回方法只能在访客按下按钮的处理函数里调用，不能在加入、重连、定时器或后台调用。按一次只发一次请求。请求失败或没有收到答复时，告诉访客尚未确认，由访客再按一次；即使错误标记为可重试，也不要用代码自动重发。收到确认之前，状态应显示为“未确认”，不要显示为“未同意”，因为请求可能已经生效。只有撤回请求成功后，才能显示已撤回。
 
 ## 4. 干净结束通话
 

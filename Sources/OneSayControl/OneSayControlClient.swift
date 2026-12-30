@@ -78,107 +78,18 @@ private struct EmptyJSONObject: Encodable, Sendable {}
 public final class OneSayControlClient: Sendable {
     /// Device-principal operations that MUST NEVER send the `OneSay-Registry-Digest` header
     /// (Devices bind their contract protocol via capability report and token exchange, never via header).
-    public static let devicePrincipalOperationIds: Set<String> = [
-        "startDeviceAgentCall",
-        "getDeviceAgentCall",
-        "publishDeviceCapabilities",
-        "publishDeviceRPCMethods",
-        "getOwnDeviceConfiguration",
-        "exchangeDeviceAccessToken",
-        "exchangeDeviceProvisioningCode",
-        "getDeviceAgentAvatar",
-    ]
+    public static let devicePrincipalOperationIds: Set<String> = Set(
+        OneSayOperationRegistry.all.filter(\.isDevicePrincipal).map(\.operationId.rawValue)
+    )
 
     /// Public operations that admit the `OneSay-Registry-Digest` protocol declaration header
     /// (derived from the canonical protocol declaration operation table; excludes Device-principal ops).
     /// Operations outside this set return HTTP 400 `message_invalid` if `OneSay-Registry-Digest` is sent.
-    public static let protocolDeclarationOperationIds: Set<String> = [
-        "acceptMerchantOrder",
-        "archiveAgentDefinition",
-        "cancelMerchantOrder",
-        "claimDevicePairingSession",
-        "clearAgentDefinitionBrainSecret",
-        "completeMerchantOrder",
-        "createAgentDefinition",
-        "createCallSummary",
-        "createCatalog",
-        "createConsentRequest",
-        "createDelegation",
-        "createDevice",
-        "createDevicePairingSession",
-        "createMerchantOrder",
-        "createRTCConnection",
-        "createVoiceWidget",
-        "createVoiceWidgetCall",
-        "createWebhookEndpoint",
-        "decideConsentRequest",
-        "deleteWebhookEndpoint",
-        "disableWebhookEndpoint",
-        "enableWebhookEndpoint",
-        "getAgentDefinition",
-        "getArtifact",
-        "getCatalog",
-        "getConsentRequest",
-        "getDeviceConfigurationOptions",
-        "getDeviceConfigurationOverrides",
-        "getDeviceFlashConfiguration",
-        "getEffectiveDeviceConfiguration",
-        "getEnvironmentDeviceConfiguration",
-        "getMerchantOrder",
-        "getOrganizationDeviceConfiguration",
-        "getPayOrder",
-        "getProjectDeviceConfiguration",
-        "getPublishedCatalog",
-        "getRTCMediaKeys",
-        "getVoiceWidget",
-        "getVoiceWidgetPublicConfig",
-        "getWebhookEndpoint",
-        "grantAgentCallVisitorContentConsent",
-        "grantVisitorContentConsent",
-        "joinAgentCall",
-        "listAgentDefinitionVersions",
-        "listAgentDefinitions",
-        "listArtifacts",
-        "listCatalogs",
-        "listInboxBindings",
-        "listMerchantOrders",
-        "listMyDevices",
-        "listVoiceWidgetUsageEvents",
-        "listVoiceWidgets",
-        "listWebhookEndpoints",
-        "lookupDevicePairingSession",
-        "markMerchantOrderReady",
-        "openPayOrder",
-        "pollDevicePairingSession",
-        "publishCatalog",
-        "publishVoiceWidget",
-        "quoteMerchantOrder",
-        "registerAgentCallApplication",
-        "replaceCatalogDraft",
-        "replaceDeviceConfigurationOverrides",
-        "replaceEnvironmentDeviceConfiguration",
-        "replaceMerchantOrderLines",
-        "replaceOrganizationDeviceConfiguration",
-        "replaceProjectDeviceConfiguration",
-        "requestMerchantOrderPayment",
-        "retainCallContent",
-        "revokeAgentCallApplication",
-        "revokeVoiceWidget",
-        "rotateInboxCredentials",
-        "rotateWebhookEndpointSecret",
-        "sayAgentExecution",
-        "setAgentDefinitionBrainSecret",
-        "setCatalogAvailability",
-        "startAgentCall",
-        "submitMerchantOrder",
-        "updateAgentDefinition",
-        "updateDevice",
-        "updateVoiceWidget",
-        "updateWebhookEndpoint",
-        "withdrawAgentCallVisitorContentConsent",
-        "withdrawCallContent",
-        "withdrawVisitorContentConsent",
-    ]
+    public static let protocolDeclarationOperationIds: Set<String> = Set(
+        OneSayOperationRegistry.all
+            .filter { $0.admitsRegistryDigest && !$0.isDevicePrincipal }
+            .map(\.operationId.rawValue)
+    )
 
     private static let legacyConsentProtocolDigests: Set<String> = Set(
         OneSayContractProtocol.allCases

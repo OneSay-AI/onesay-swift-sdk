@@ -4,7 +4,7 @@
 
 为iOS、macOS、visionOS与tvOS应用接入OneSay实时语音与硬件伴侣能力：基于OpenAPI生成的中枢API契约、直接组合未修改上游LiveKit `Session`与`Room`的加入前`TokenSource`、访客内容同意及RFC 8628硬件配对，使用Swift 6编写。
 
-**预览版** · Swift 6 · iOS 15+ / macOS 13+ / visionOS 1+ / tvOS 15+ · [English](README.md) | [简体中文](README.zh-CN.md)
+**预览版** · Swift 6.2+ · iOS 15+ / macOS 13+ / visionOS 26+ / tvOS 17+ · [English](README.md) | [简体中文](README.zh-CN.md)
 
 > 预览期间API可能变化。
 
@@ -16,7 +16,7 @@
 | 加入前准入模式 | 支持访客通话链接（`POST /v1/agent-calls/join`，内置内存态`rejoin_secret`轮换）、已认证房间准入（`POST /v1/rtc/connections`，内置HTTP 202准备态重试）及设备发起通话（`POST /v1/devices/{deviceId}/agent-calls`） |
 | 原生Apple音频管理 | 标准`LiveKit.AudioManager.shared`独占管理`AVAudioSession`路由与硬件回声消除（`VoiceProcessingIO`），同时支持按需启用CallKit音频托管 |
 | 访客内容同意 | 提供单调`(state, epoch)`状态机`OneSayConsentStateMachine`、非侵入式`RoomDelegate`（`OneSayConsentObserver`）以及直接席位授予/撤回接口 |
-| 可选E2EE密钥投递 | `OneSayE2EEKeyPoller`与`OneSayE2EEKeyProvider`基于HKDF派生与`EncryptionOptions`，将OneSay媒体密钥接入上游LiveKit `BaseKeyProvider` |
+| 可选E2EE媒体密钥 | `OneSayE2EEKeyProvider`与`OneSayMediaKeyController`在入会时把OneSay媒体密钥装入上游LiveKit `BaseKeyProvider`（HKDF派生、仅加密媒体的`E2EEOptions`），之后只在收到经LiveKit数据通道下发的服务端轮换通知、重连或有上限的自愈时更新，不做轮询 |
 | 硬件伴侣配对 | 提供RFC 8628二维码URL解析与Crockford Base32规范化（`OneSayHardwarePairing`），支持`lookupDevicePairing`、`claimDevicePairing`与`listMyDevices` |
 | 中枢API与跨平台可测性 | 确定性OpenAPI生成的`OneSayControl`与`OneSayRTCCore`库同时支持在Apple平台与Linux上构建并运行单元测试和契约向量测试 |
 
@@ -25,14 +25,14 @@
 | 库模块 | 平台 | 职责 |
 | --- | --- | --- |
 | `OneSayControl` | Apple + Linux | 生成的操作描述与`Codable` DTO、`OneSayControlClient`、有界`URLSessionOneSayTransport`、规范JSON与SHA-256同意摘要工具、`Idempotency-Key`校验、`OneSayError`以及`OneSayHardwarePairing` |
-| `OneSayRTCCore` | Apple + Linux | 平台无关的`OneSayTokenSourceCore` actor、单调`OneSayConsentStateMachine`及可选`OneSayE2EEKeyPoller` |
-| `OneSayRTC` | iOS、macOS、visionOS、tvOS | 面向未修改上游[`livekit/client-sdk-swift`](https://github.com/livekit/client-sdk-swift) `>= 2.16.0`的薄桥接层，提供`OneSayTokenSource`、`OneSayConsentObserver`与`OneSayE2EEKeyProvider` |
+| `OneSayRTCCore` | Apple + Linux | 平台无关的`OneSayTokenSourceCore` actor、单调`OneSayConsentStateMachine`及可选`OneSayMediaKeyController` |
+| `OneSayRTC` | iOS、macOS、visionOS、tvOS | 面向未修改上游[`livekit/client-sdk-swift`](https://github.com/livekit/client-sdk-swift) `>= 2.20.0`的薄桥接层，提供`OneSayTokenSource`、`OneSayConsentObserver`与`OneSayE2EEKeyProvider` |
 
 ## 环境要求
 
-- **Swift 6.0或更高版本**（`swift-tools-version: 6.0`）。核心库（`OneSayControl`与`OneSayRTCCore`）在Linux与Apple平台上均可编译与测试。
-- **`OneSayRTC`的Apple平台要求：** iOS 15+、macOS 13+、visionOS 1+或tvOS 15+，使用Xcode与Swift Package Manager构建。
-- **上游LiveKit Swift SDK：** 在Apple目标平台上，SwiftPM会自动解析[`livekit/client-sdk-swift`](https://github.com/livekit/client-sdk-swift) `>= 2.16.0`。
+- **Swift 6.2或更高版本**（`swift-tools-version: 6.2`，与`livekit/client-sdk-swift` 2.20.0一致）。核心库（`OneSayControl`与`OneSayRTCCore`）在Linux与Apple平台上均可编译与测试。
+- **`OneSayRTC`的Apple平台要求：** iOS 15+、macOS 13+、visionOS 26+或tvOS 17+，使用Xcode 26或更高版本与Swift Package Manager构建。
+- **上游LiveKit Swift SDK：** 在Apple目标平台上，SwiftPM会自动解析[`livekit/client-sdk-swift`](https://github.com/livekit/client-sdk-swift) `>= 2.20.0`。
 - **OneSay账号和项目。** 默认连接`OneSayEnvironment.production`（`https://api.onesay.com`）。如需连接其他地域节点，请传入`OneSayEnvironment.custom(url)`；实时媒体地址由加入前准入响应动态下发。
 
 ## 安装
@@ -41,11 +41,11 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/OneSay-AI/onesay-swift-sdk.git", from: "0.2.0"),
+    .package(url: "https://github.com/OneSay-AI/onesay-swift-sdk.git", from: "0.2.1"),
 ]
 ```
 
-或在Xcode中通过 **File → Add Package Dependencies…** 填入以下地址并选择标签`v0.2.0`：
+或在Xcode中通过 **File → Add Package Dependencies…** 填入以下地址并选择标签`v0.2.1`：
 
 ```text
 https://github.com/OneSay-AI/onesay-swift-sdk.git
@@ -102,6 +102,52 @@ let claimed = try await client.claimDevicePairing(
 let devices = try await client.listMyDevices()
 ```
 
+### 在标准`Room`上启用可选E2EE媒体密钥
+
+对`media_encryption`为`e2ee`的已准入连接，先读取密钥再建立连接：
+
+```swift
+import LiveKit
+import OneSayControl
+import OneSayRTC
+
+@MainActor
+final class EncryptedCall {
+    // 标准Room以弱引用持有委托：在Room的整个生命周期内保留密钥提供方。
+    private var keys: OneSayE2EEKeyProvider?
+    private var room: Room?
+
+    func join(
+        control: OneSayControlClient,
+        connectionId: String,
+        roomId: String,
+        connectionGeneration: Int64,
+        serverUrl: String,
+        participantToken: String
+    ) async throws {
+        let keys = OneSayE2EEKeyProvider(
+            control: control,
+            connectionId: connectionId,
+            roomId: roomId,
+            connectionGeneration: connectionGeneration
+        )
+        let room = Room(roomOptions: RoomOptions(e2eeOptions: keys.e2eeOptions))
+        self.keys = keys
+        self.room = room
+        keys.attach(to: room)
+        try await keys.refresh() // 这里失败时必须放弃入会
+        try await room.connect(url: serverUrl, token: participantToken)
+    }
+}
+```
+
+- **入会时取得密钥：** `refresh()`先把所有接收端密钥、最后把本地发送端密钥装入标准`BaseKeyProvider`（环形槽位为`key_generation % 16`），随后用`setCurrentKeyIndex`启用发送端槽位。之后发布的本地轨道也使用该槽位。
+- **帧密钥与仅加密媒体：** 密钥提供方用HKDF（`keyDerivationAlgorithm: .hkdf`）和LiveKit默认的棘轮盐值派生每个帧密钥，因此所有OneSay SDK从同一个媒体密钥派生出相同的帧密钥，混合SDK的E2EE通话可以互相解密。`e2eeOptions`（`RoomOptions(e2eeOptions:)`）只加密媒体，与JavaScript SDK一致。上游已把`E2EEOptions`标为弃用，改推`EncryptionOptions`；后者还会加密数据包，需要每个参与者都能解密，而并非每个OneSay参与者都能做到，所以SDK中已弃用的`encryptionOptions`只为现有调用方保留。
+- **生命周期：** 把`OneSayE2EEKeyProvider`保存在存储属性中（如`EncryptedCall`所示），直到Room断开为止。标准`Room`以弱引用持有委托，没有其他强引用的密钥提供方会收不到轮换通知、重连与E2EE失败状态，而且不会报错。
+- **不做轮询：** 只有在LiveKit送达服务端发出的轮换通知（主题`onesay.e2ee.rotate`，没有发送方参与者）、Room完成重连（快速重连或完整重连），或者出现E2EE失败状态、订阅到尚无密钥的发布者轨道而触发有上限的自愈时，才会重新读取密钥。
+- **失败处理：** 后台读取失败后，依次在1、2、4、8、16秒的单次等待后重试，之后通过可选的`failed`回调报告一次错误（拒绝类错误立即报告）。已装入的密钥保留，SDK不会断开Room；撤销访问由服务端执行。
+- **断开连接：** Room断开或调用`detach(from:)`后，所有密钥工作随之停止。
+
 关键说明：
 
 - **默认环境：** 省略`environment`（或传入`.production`）默认连接`https://api.onesay.com`。连接其他地域节点时传入`.custom(url)`。
@@ -113,8 +159,8 @@ let devices = try await client.listMyDevices()
 
 ## 验证范围说明
 
-- `OneSayControl`与`OneSayRTCCore`（中枢客户端、规范JSON与同意摘要、RFC 8628硬件配对、`OneSayTokenSourceCore`、`OneSayConsentStateMachine`、`OneSayE2EEKeyPoller`以及全部契约测试向量）已在Swift 6下通过`swift test`。
-- Apple专属的`OneSayRTC`（依赖`client-sdk-swift >= 2.16.0`）与`Examples/AgentStarterSwift`需要在macOS Xcode环境下完成Apple目标链接，并在真机上完成端到端硬件回声消除与CallKit音频验证。
+- `OneSayControl`与`OneSayRTCCore`（中枢客户端、规范JSON与同意摘要、RFC 8628硬件配对、`OneSayTokenSourceCore`、`OneSayConsentStateMachine`、`OneSayMediaKeyController`以及全部契约测试向量）已在Swift 6下通过`swift test`。
+- Apple专属的`OneSayRTC`（依赖`client-sdk-swift >= 2.20.0`）与`Examples/AgentStarterSwift`需要在macOS Xcode环境下完成Apple目标链接，并在真机上完成端到端硬件回声消除与CallKit音频验证。
 
 ## 示例
 

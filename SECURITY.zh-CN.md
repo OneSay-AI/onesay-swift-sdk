@@ -24,7 +24,7 @@
 
 ## 依赖
 
-在Apple平台上，`OneSayRTC`通过SwiftPM解析`livekit/client-sdk-swift`（`>= 2.16.0`），SwiftUI示例应用可选使用`livekit/components-swift`，均列于`THIRD_PARTY_NOTICES.md`。应用自身的`Package.resolved`记录构建时实际解析的版本。如果你认为问题出在某个依赖中，请按上述方式告诉OneSay，也可以向其维护者报告。
+在Apple平台上，`OneSayRTC`通过SwiftPM解析`livekit/client-sdk-swift`（`>= 2.20.0`），SwiftUI示例应用可选使用`livekit/components-swift`，均列于`THIRD_PARTY_NOTICES.md`。应用自身的`Package.resolved`记录构建时实际解析的版本。如果你认为问题出在某个依赖中，请按上述方式告诉OneSay，也可以向其维护者报告。
 
 ## 你的责任
 

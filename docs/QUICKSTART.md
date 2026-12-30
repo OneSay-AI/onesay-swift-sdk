@@ -6,7 +6,7 @@ Connect an iOS, macOS, visionOS, or tvOS app to a OneSay AI Agent voice call usi
 
 ## Prerequisites
 
-- Xcode with Swift 6 support and an Apple app target (`iOS 15+`, `macOS 13+`, `visionOS 1+`, or `tvOS 15+`).
+- Xcode 26 or later (Swift 6.2 or later) and an Apple app target (`iOS 15+`, `macOS 13+`, `visionOS 26+`, or `tvOS 17+`).
 - Microphone permission configured in `Info.plist` (`NSMicrophoneUsageDescription`).
 - A OneSay account and project. Defaults to `OneSayEnvironment.production` (`https://api.onesay.com`); pass `.custom(url)` for another regional node.
 - For guest AI Agent calls: a 43-character `join_secret` minted by your backend or Agent Call Link.
@@ -14,7 +14,7 @@ Connect an iOS, macOS, visionOS, or tvOS app to a OneSay AI Agent voice call usi
 
 ## 1. Add the Swift package
 
-Add `https://github.com/OneSay-AI/onesay-swift-sdk.git` (`from: "0.2.0"`) in SwiftPM or Xcode and link `OneSayControl`, `OneSayRTCCore`, and `OneSayRTC`.
+Add `https://github.com/OneSay-AI/onesay-swift-sdk.git` (`from: "0.2.1"`) in SwiftPM or Xcode and link `OneSayControl`, `OneSayRTCCore`, and `OneSayRTC`.
 
 If you use SwiftUI visualizers such as `BarAudioVisualizer`, also add [`livekit/components-swift`](https://github.com/livekit/components-swift) and link `LiveKitComponents`.
 
@@ -55,10 +55,28 @@ let observer = OneSayConsentObserver(
 )
 observer.attach(to: session.room)
 
-// Grant or withdraw consent using the active guest token source's in-memory seat secrets:
-_ = try await tokenSource.grantVisitorContentConsent(noticeVersion: "v1")
-_ = try await tokenSource.withdrawVisitorContentConsent()
+// The visitor's own press sends one request; a failure is shown and never repeated by code.
+Button("Allow") {
+    Task {
+        do {
+            _ = try await tokenSource.grantVisitorContentConsent(noticeVersion: "v1")
+        } catch {
+            showMessage("We couldn't confirm your choice. Please press again.")
+        }
+    }
+}
+Button("Withdraw") {
+    Task {
+        do {
+            _ = try await tokenSource.withdrawVisitorContentConsent()
+        } catch {
+            showMessage("We couldn't confirm the withdrawal. Please press again.")
+        }
+    }
+}
 ```
+
+**Only the visitor's own press gives or withdraws Consent.** Call the grant and withdraw methods only in the handler of that press: never at the join, on a reconnect, on a timer or in the background. One press sends one request. When it fails or no answer arrives, say that it is not confirmed and let the visitor press again; code never repeats it, even when the error is marked retryable. Until then, show Consent as unconfirmed, not as declined: the request may already have taken effect. Show Consent as withdrawn only after the request has succeeded.
 
 ## 4. End the call cleanly
 

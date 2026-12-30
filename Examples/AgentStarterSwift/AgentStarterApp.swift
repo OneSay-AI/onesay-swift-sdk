@@ -28,7 +28,7 @@ private func resolveStarterEnvironment(from rawText: String) -> Result<OneSayEnv
     return .success(.custom(url))
 }
 
-/// iOS 15+ / tvOS 15+ compatible navigation container using `NavigationStack` on newer OS releases.
+/// iOS 15+ compatible navigation container using `NavigationStack` on newer OS releases.
 private struct AdaptiveNavigationContainer<Content: View>: View {
     @ViewBuilder let content: () -> Content
 

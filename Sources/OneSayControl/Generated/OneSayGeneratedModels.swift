@@ -1,4 +1,4 @@
-// Generated from OneSay canonical specs (SHA-256: 57138b3a1336bbc4923ae70efc426ac44cb43eb7efde3582257954776ff03efa). DO NOT EDIT.
+// Generated from OneSay canonical specs (SHA-256: 420a29b11204e51c46186cd6f814146ba35c8abce5808ab228c44376cb5c8ca9). DO NOT EDIT.
 import Foundation
 
 public enum OneSayJSONValue: Codable, Sendable, Equatable, Hashable {
@@ -1026,6 +1026,8 @@ public struct DeviceSummary: Codable, Sendable, Equatable {
     public let updatedAt: String
     public let lastSeenAt: String?
     public let revokedAt: String?
+    public let callSetup: [String: OneSayJSONValue]?
+    public let lastFirmwareUpdate: [String: OneSayJSONValue]?
 
     public init(
         id: String,
@@ -1041,7 +1043,9 @@ public struct DeviceSummary: Codable, Sendable, Equatable {
         createdAt: String,
         updatedAt: String,
         lastSeenAt: String? = nil,
-        revokedAt: String? = nil
+        revokedAt: String? = nil,
+        callSetup: [String: OneSayJSONValue]? = nil,
+        lastFirmwareUpdate: [String: OneSayJSONValue]? = nil
     ) {
         self.id = id
         self.projectId = projectId
@@ -1057,6 +1061,8 @@ public struct DeviceSummary: Codable, Sendable, Equatable {
         self.updatedAt = updatedAt
         self.lastSeenAt = lastSeenAt
         self.revokedAt = revokedAt
+        self.callSetup = callSetup
+        self.lastFirmwareUpdate = lastFirmwareUpdate
     }
 
     public enum CodingKeys: String, CodingKey, Sendable {
@@ -1074,6 +1080,8 @@ public struct DeviceSummary: Codable, Sendable, Equatable {
         case updatedAt = "updated_at"
         case lastSeenAt = "last_seen_at"
         case revokedAt = "revoked_at"
+        case callSetup = "call_setup"
+        case lastFirmwareUpdate = "last_firmware_update"
     }
 }
 
@@ -1293,17 +1301,19 @@ public struct DevicePairingStartRequest: Codable, Sendable, Equatable {
     public let hardwareId: String
     public let boardFamily: String
     public let model: String
-    public let gatewayHost: String
+    public let gatewayHost: String?
     public let firmwareVersion: String?
     public let hardwareVariant: String?
+    public let applicationType: String?
 
     public init(
         hardwareId: String,
         boardFamily: String,
         model: String,
-        gatewayHost: String,
+        gatewayHost: String? = nil,
         firmwareVersion: String? = nil,
-        hardwareVariant: String? = nil
+        hardwareVariant: String? = nil,
+        applicationType: String? = nil
     ) {
         self.hardwareId = hardwareId
         self.boardFamily = boardFamily
@@ -1311,6 +1321,7 @@ public struct DevicePairingStartRequest: Codable, Sendable, Equatable {
         self.gatewayHost = gatewayHost
         self.firmwareVersion = firmwareVersion
         self.hardwareVariant = hardwareVariant
+        self.applicationType = applicationType
     }
 
     public enum CodingKeys: String, CodingKey, Sendable {
@@ -1320,6 +1331,7 @@ public struct DevicePairingStartRequest: Codable, Sendable, Equatable {
         case gatewayHost = "gateway_host"
         case firmwareVersion = "firmware_version"
         case hardwareVariant = "hardware_variant"
+        case applicationType = "application_type"
     }
 }
 
@@ -1505,6 +1517,7 @@ public struct DevicePairingWorkspaceSummary: Codable, Sendable, Equatable {
 public struct DevicePairingLookupResource: Codable, Sendable, Equatable {
     public let sessionId: String
     public let status: String
+    public let applicationType: String?
     public let boardFamily: String
     public let hardwareShortId: String
     public let model: String
@@ -1520,6 +1533,7 @@ public struct DevicePairingLookupResource: Codable, Sendable, Equatable {
     public init(
         sessionId: String,
         status: String,
+        applicationType: String? = nil,
         boardFamily: String,
         hardwareShortId: String,
         model: String,
@@ -1534,6 +1548,7 @@ public struct DevicePairingLookupResource: Codable, Sendable, Equatable {
     ) {
         self.sessionId = sessionId
         self.status = status
+        self.applicationType = applicationType
         self.boardFamily = boardFamily
         self.hardwareShortId = hardwareShortId
         self.model = model
@@ -1550,6 +1565,7 @@ public struct DevicePairingLookupResource: Codable, Sendable, Equatable {
     public enum CodingKeys: String, CodingKey, Sendable {
         case sessionId = "session_id"
         case status
+        case applicationType = "application_type"
         case boardFamily = "board_family"
         case hardwareShortId = "hardware_short_id"
         case model

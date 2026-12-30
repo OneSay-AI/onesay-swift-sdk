@@ -12,7 +12,7 @@ SwiftUI quickstart modeled directly on [`livekit-examples/agent-starter-swift`](
 
 ## Xcode Setup
 
-1. Create a new iOS 15+ (or macOS 13+ / visionOS 1+) SwiftUI App target in Xcode.
+1. Create a new iOS 15+ (or macOS 13+ / visionOS 26+ / tvOS 17+) SwiftUI App target in Xcode 26 or later.
 2. Add this Swift package (`OneSaySwift`) plus [`livekit/components-swift`](https://github.com/livekit/components-swift) as Swift Package Dependencies.
 3. Link `OneSayControl`, `OneSayRTCCore`, `OneSayRTC`, `LiveKit`, and `LiveKitComponents` to your app target.
 4. Add `NSMicrophoneUsageDescription` to `Info.plist`.

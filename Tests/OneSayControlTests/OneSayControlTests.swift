@@ -649,10 +649,7 @@ final class OneSayControlTests: XCTestCase {
             bodyData: Data("{}".utf8)
         )
         _ = try await clientV6.executeRaw(operation: .getCurrentUser)
-        _ = try await clientV6.executeRaw(
-            operation: .listDevices,
-            pathParams: ["environment_id": "penv_00000000000000000000000000"]
-        )
+        _ = try await clientV6.executeRaw(operation: .listProjects)
 
         // Protocol 7 pairing ops: while protocol 7 is unserved they MUST NEVER auto-attach OneSay-Registry-Digest; once it is
         // served they carry the client's declared digest (v6 here), as every served operation that admits the declaration does.
@@ -685,6 +682,16 @@ final class OneSayControlTests: XCTestCase {
                 )
             }
         }
+
+        // DR-1216: listDevices admits it too (call_setup, protocol 11).
+        _ = try await clientV6.executeRaw(
+            operation: .listDevices,
+            query: ["environment_id": "penv_00000000000000000000000000"]
+        )
+        XCTAssertEqual(
+            transport.requests.last?.headers[OneSaySpecMetadata.registryDigestHeader],
+            OneSayContractProtocol.v6.registryDigest
+        )
 
         // getRTCMediaKeys admits OneSay-Registry-Digest (Protocol 7 generation view declaration).
         _ = try await clientV6.executeRaw(
@@ -985,7 +992,7 @@ final class OneSayControlTests: XCTestCase {
         }
     }
 
-    // MARK: - All 258 Generated Operation Descriptors
+    // MARK: - All 306 Generated Operation Descriptors
 
     func testGeneratedOperationRegistryCompleteness() {
         XCTAssertEqual(OneSayOperationId.allCases.count, OneSaySpecMetadata.operationCount)
@@ -994,7 +1001,7 @@ final class OneSayControlTests: XCTestCase {
 
         let locations = locateConformanceFixtures()
         if locations.isMonorepo {
-            XCTAssertEqual(OneSayOperationId.allCases.count, 258, "Expected all 258 generated OpenAPI operations")
+            XCTAssertEqual(OneSayOperationId.allCases.count, 306, "Expected all 306 generated OpenAPI operations")
         }
 
         // Spot-check critical generated descriptors.

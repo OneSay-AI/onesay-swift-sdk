@@ -24,7 +24,7 @@ During the preview, security fixes go to the latest published version only.
 
 ## Dependencies
 
-On Apple platforms, `OneSayRTC` resolves `livekit/client-sdk-swift` (`>= 2.16.0`), and the SwiftUI starter example optionally uses `livekit/components-swift`, both listed in `THIRD_PARTY_NOTICES.md`. Your app's `Package.resolved` records the exact versions resolved for your build. If you find a problem that you believe lies in a dependency, report it to OneSay as above; you may also report it to its maintainers.
+On Apple platforms, `OneSayRTC` resolves `livekit/client-sdk-swift` (`>= 2.20.0`), and the SwiftUI starter example optionally uses `livekit/components-swift`, both listed in `THIRD_PARTY_NOTICES.md`. Your app's `Package.resolved` records the exact versions resolved for your build. If you find a problem that you believe lies in a dependency, report it to OneSay as above; you may also report it to its maintainers.
 
 ## Your responsibilities
 

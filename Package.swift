@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 import PackageDescription
 
 var products: [Product] = [
@@ -44,7 +44,7 @@ products.append(
     )
 )
 packageDependencies.append(
-    .package(url: "https://github.com/livekit/client-sdk-swift.git", from: "2.16.0")
+    .package(url: "https://github.com/livekit/client-sdk-swift.git", from: "2.20.0")
 )
 targets.append(
     .target(
@@ -64,8 +64,8 @@ let package = Package(
     platforms: [
         .iOS(.v15),
         .macOS(.v13),
-        .visionOS(.v1),
-        .tvOS(.v15),
+        .visionOS(.v26),
+        .tvOS(.v17),
     ],
     products: products,
     dependencies: packageDependencies,

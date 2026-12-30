@@ -4,7 +4,7 @@ This SDK's own source is licensed under Apache-2.0; see `LICENSE`. Its source in
 
 | Package | Version | License | Source |
 | --- | --- | --- | --- |
-| `livekit/client-sdk-swift` (`OneSayRTC` dependency on Apple platforms) | >= 2.16.0 | Apache-2.0 | https://github.com/livekit/client-sdk-swift |
+| `livekit/client-sdk-swift` (`OneSayRTC` dependency on Apple platforms) | >= 2.20.0 | Apache-2.0 | https://github.com/livekit/client-sdk-swift |
 | `livekit/components-swift` (optional, SwiftUI starter example only) | >= 0.1.0 | Apache-2.0 | https://github.com/livekit/components-swift |
 
 `livekit/client-sdk-swift` brings in its own transitive dependencies (including WebRTC binaries and Swift protobuf packages) resolved by SwiftPM according to its upstream `Package.swift`. Read each upstream repository's `LICENSE` and `NOTICE` files for full transitive license terms.
